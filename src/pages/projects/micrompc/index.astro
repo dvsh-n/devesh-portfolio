@@ -48,10 +48,7 @@ const subtitle = 'Microsecond-Scale Nonlinear and World Model Control from Edge 
             ) : label === 'Video' ? (
               <a href="https://youtu.be/KMsVFYA1S3A" target="_blank" rel="noopener noreferrer" aria-label="Watch the summary video on YouTube"><span class="resource-label"><svg viewBox="0 0 24 24" aria-hidden="true"><path d={path} /></svg><span>{label}</span></span></a>
             ) : (
-            <button type="button" aria-disabled="true" aria-label={`${label}: Coming Soon!`}>
-              <span class="resource-label" aria-hidden="true"><svg viewBox="0 0 24 24"><path d={path} /></svg><span>{label}</span></span>
-              <span class="soon" aria-hidden="true">Coming Soon!</span>
-            </button>
+              <a href="https://github.com/trustworthyrobotics/microMPC" target="_blank" rel="noopener noreferrer" aria-label="View the code on GitHub"><span class="resource-label"><svg viewBox="0 0 24 24" aria-hidden="true"><path d={path} /></svg><span>{label}</span></span></a>
             )
           ))}
         </nav>
