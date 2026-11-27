@@ -1,6 +1,5 @@
 ---
 import MuMpcLogo from '../../../components/MuMpcLogo.astro';
-import videoUrl from './muMPC_full.mp4?url';
 import rolloutUrl from './method_videos/01-latent-rollout.mp4?url';
 import programUrl from './method_videos/02-condensed-program.mp4?url';
 import solverUrl from './method_videos/03-primal-dual-solver.mp4?url';
@@ -18,7 +17,7 @@ const methodSteps = [
   { title: 'Solve with a frozen inverse', url: solverUrl, explanation: 'A primal–dual solver updates constraint multipliers by projection and controls through a precomputed inverse. For fixed model, horizon, weights, and regularization, this inverse is reused as goals and constraints change. Each iteration needs only matrix–vector products and projections. This moves expensive matrix inversion and factorization offline, keeping online updates lightweight.' },
   { title: 'Learn through differentiable control', url: diffQpUrl, explanation: 'A differentiable tracking QP recovers the actions needed to reproduce demonstrated trajectories. Comparing these actions with demonstrations trains the encoder and dynamics for control, alongside prediction losses. DAgger-style aggregation adds simulated trajectories from the tracking controller, helping the model learn on the states its own controller visits.' },
 ];
-const subtitle = 'Safe Nonlinear and World Model Control in Microseconds via Koopman-Linearized Pre-Compilation';
+const subtitle = 'Microsecond-Scale Nonlinear and World Model Control from Edge to GPU via Koopman-Linearized Precompilation';
 ---
 
 <!doctype html>
@@ -36,7 +35,7 @@ const subtitle = 'Safe Nonlinear and World Model Control in Microseconds via Koo
     <main>
       <header>
         <h1><MuMpcLogo /></h1>
-        <p class="subtitle">Safe Nonlinear and World Model Control in <span class="highlight">Microseconds</span> via Koopman-Linearized Pre-Compilation</p>
+        <p class="subtitle"><span class="highlight">Microsecond-Scale</span> Nonlinear and World Model Control<br />from Edge to GPU via Koopman-Linearized Precompilation</p>
         <p class="authors"><a href="/">Devesh Nath</a><span aria-hidden="true">·</span><span>Glen Chou</span></p>
         <nav aria-label="Project resources">
           {[
@@ -44,8 +43,10 @@ const subtitle = 'Safe Nonlinear and World Model Control in Microseconds via Koo
             { label: 'Code', path: 'm8 7-5 5 5 5 M16 7l5 5-5 5 M14 4l-4 16' },
             { label: 'Video', path: 'm8 5 11 7-11 7V5Z' },
           ].map(({ label, path }) => (
-            label === 'Video' ? (
-              <a href="#video" aria-label="Watch the summary video"><span class="resource-label"><svg viewBox="0 0 24 24" aria-hidden="true"><path d={path} /></svg><span>{label}</span></span></a>
+            label === 'Paper' ? (
+              <a href="https://arxiv.org/abs/2611.34597v1" target="_blank" rel="noopener noreferrer" aria-label="Read the paper on arXiv"><span class="resource-label"><svg viewBox="0 0 24 24" aria-hidden="true"><path d={path} /></svg><span>{label}</span></span></a>
+            ) : label === 'Video' ? (
+              <a href="https://youtu.be/KMsVFYA1S3A" target="_blank" rel="noopener noreferrer" aria-label="Watch the summary video on YouTube"><span class="resource-label"><svg viewBox="0 0 24 24" aria-hidden="true"><path d={path} /></svg><span>{label}</span></span></a>
             ) : (
             <button type="button" aria-disabled="true" aria-label={`${label}: Coming Soon!`}>
               <span class="resource-label" aria-hidden="true"><svg viewBox="0 0 24 24"><path d={path} /></svg><span>{label}</span></span>
@@ -57,10 +58,13 @@ const subtitle = 'Safe Nonlinear and World Model Control in Microseconds via Koo
       </header>
       <section id="video" aria-label="μMPC full presentation">
         <h2>Summary</h2>
-        <video controls autoplay muted playsinline preload="auto" aria-label="μMPC full presentation video">
-          <source src={videoUrl} type="video/mp4" />
-          Your browser does not support embedded video. <a href={videoUrl}>Download the video</a>.
-        </video>
+        <iframe
+          src="https://www.youtube.com/embed/KMsVFYA1S3A?autoplay=1&mute=1&playsinline=1&cc_load_policy=0"
+          title="μMPC full presentation video"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          referrerpolicy="strict-origin-when-cross-origin"
+          allowfullscreen
+        ></iframe>
       </section>
       <section class="abstract" aria-labelledby="abstract-title">
         <h2 id="abstract-title">Abstract</h2>
@@ -149,11 +153,14 @@ const subtitle = 'Safe Nonlinear and World Model Control in Microseconds via Koo
       <section class="citation" aria-labelledby="citation-title">
         <h2 id="citation-title"><span>Cite</span><MuMpcLogo /></h2>
         <div class="citation-block">
-          <pre><code id="citation-text">{`@misc{muMPC_2026,
-  title = {μMPC: Safe Nonlinear and World Model Control in Microseconds via Koopman-Linearized Pre-Compilation},
-  author = {Nath, Devesh and Chou, Glen},
-  note = {Preprint},
-  year = {2026}
+          <pre><code id="citation-text">{`@misc{nath2026mumpcmicrosecondscalenonlinearworld,
+      title={$\\mu$MPC: Microsecond-Scale Nonlinear and World Model Control from Edge to GPU via Koopman-Linearized Precompilation},
+      author={Devesh Nath and Glen Chou},
+      year={2026},
+      eprint={2611.34597},
+      archivePrefix={arXiv},
+      primaryClass={cs.RO},
+      url={https://arxiv.org/abs/2611.34597},
 }`}</code></pre>
           <button class="copy-citation" type="button" aria-label="Copy citation">Copy</button>
         </div>
@@ -271,6 +278,7 @@ const subtitle = 'Safe Nonlinear and World Model Control in Microseconds via Koo
   #video::before, .abstract::before, .method::before, .results::before, .citation::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 1px; background: #50d6ff; }
   #video { scroll-margin-top: 24px; padding-top: 40px; }
   #video h2 { text-align: center; margin: 0 0 28px; font-size: 26px; letter-spacing: -.3px; }
+  #video iframe { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; background: #000; }
   video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #000; }
   .abstract { margin: 48px auto 0; padding-top: 40px; }
   .abstract > p { max-width: 760px; margin-left: auto; margin-right: auto; }

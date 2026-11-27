@@ -19,10 +19,10 @@ export const publications: Publication[] = [
   {
     slug: 'micrompc',
     year: 2027,
-    paperUrl: '#', // Replace with the arXiv URL.
-    videoUrl: '/projects/micrompc/#video',
+    paperUrl: 'https://arxiv.org/abs/2611.34597v1',
+    videoUrl: 'https://youtu.be/KMsVFYA1S3A',
     media: { src: '/projects/micrompc/assets/thumbnail.mp4', type: 'video' },
-    title: 'μMPC: Safe Nonlinear and World Model Control in Microseconds via Koopman-Linearized Pre-Compilation',
+    title: 'μMPC: Microsecond-Scale Nonlinear and World Model Control from Edge to GPU via Koopman-Linearized Precompilation',
     venue: 'In Submission',
     authors: 'Devesh Nath, Glen Chou',
     description: 'Enabling microsecond scale nonlinear robotic planning. Applied for sub-millisecond vision-based planning with linear world models and fast, efficient high-dimensional robot control.',
