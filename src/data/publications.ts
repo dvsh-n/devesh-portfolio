@@ -43,6 +43,7 @@ export const publications: Publication[] = [
   },
   {
     slug: 'koopman-reachability',
+    websiteUrl: '#',
     year: 2026,
     paperUrl: 'https://arxiv.org/pdf/2601.01076',
     videoUrl: '#', // Replace with the YouTube URL.
@@ -56,9 +57,10 @@ export const publications: Publication[] = [
   },
   {
     slug: 'faccp',
+    websiteUrl: '#',
     year: 2027,
     paperUrl: '#', // Replace with the arXiv URL.
-    videoUrl: '/projects/faccp/#video',
+    videoUrl: '#',
     media: { src: facCpThumbnailUrl, type: 'video' },
     title: 'Factorized Conformal Prediction Via Learned Residual-Law Retrieval',
     venue: 'In Submission',
@@ -68,6 +70,7 @@ export const publications: Publication[] = [
   },
   {
     slug: 'generative-planner-safety',
+    websiteUrl: '#',
     year: 2026,
     paperUrl: 'https://ieeexplore.ieee.org/iel8/11695711/11695694/11696753.pdf',
     videoUrl: '#', // Replace with the YouTube URL.

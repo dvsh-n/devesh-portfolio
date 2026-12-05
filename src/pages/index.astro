@@ -90,7 +90,7 @@ const structuredData = {
       <main>
         <section class="panel accent-orange" id="about" aria-labelledby="about-title">
           <h2 id="about-title">01 / About</h2>
-          <p>I’m Devesh, a third-year Robotics PhD student at <a target="_blank" rel="noopener noreferrer" href="https://www.gatech.edu/">Georgia Tech</a> in the Trustworthy Robotics Lab, advised by <a target="_blank" rel="noopener noreferrer" href="https://glenchou.github.io/">Dr. Glen Chou</a>. I develop methods for capable, provably safe robotic planning and control using control theory, statistics, and learned representations.</p>
+          <p>I’m <span class="name-highlight">Devesh</span>, a third-year Robotics PhD student at <a target="_blank" rel="noopener noreferrer" href="https://www.gatech.edu/">Georgia Tech</a> in the Trustworthy Robotics Lab, advised by <a target="_blank" rel="noopener noreferrer" href="https://glenchou.github.io/">Dr. Glen Chou</a>. I develop methods for capable, provably safe robotic planning and control using control theory, statistics, and learned representations.</p>
           <p>Progress comes from combining data and compute with theoretically motivated methods. I focus on learning representations that make this combination more powerful, efficient, and reliable. I work on world models, Koopman operators, conformal prediction, and robust control to make real-time planning scale with meaningful safety guarantees.</p>
         </section>
 
@@ -118,6 +118,7 @@ const structuredData = {
                     paper.media.type === 'video' ? (
                       <div class="video-frame">
                         <video src={paper.media.src} autoplay loop muted playsinline disablepictureinpicture disableremoteplayback preload="auto" aria-label={`Research video for ${paper.title}`} />
+                        <progress class="portfolio-video-progress" max="1" value="0" aria-label={`Playback progress: ${paper.title}`}></progress>
                       </div>
                     ) : (
                       <img src={paper.media.src} alt={`Research overview for ${paper.title}`} loading="lazy" />
@@ -126,13 +127,14 @@ const structuredData = {
                     <div class="media-placeholder" role="img" aria-label={`Image or video placeholder for ${paper.title}`}></div>
                   )}
                 </div>
+                {paper.media?.type === 'video' && <button class="video-toggle" type="button" aria-expanded="false" aria-label={`Expand video: ${paper.title}`}><span class="toggle-icon" aria-hidden="true">⛶</span></button>}
                 <div class="paper-content">
                   <h4 id={`${paper.slug}-title`}>{paper.slug === 'micrompc' ? <><MuMpcLogo />{paper.title.replace(/^μMPC/, '').split('Microsecond').map((part, index) => <>{index > 0 && <span class="microsecond-highlight">Microsecond</span>}{part}</>)}</> : paper.slug === 'faccp' ? <><span class="faccp-name">FacCP</span>: <FactorizedConformalLogo />{paper.title.replace(/^Factorized Conformal Prediction/, '')}</> : paper.title}</h4>
                   <p class="authors">{paper.authors.split('Devesh Nath').map((part, index) => <>{index > 0 && <strong>Devesh Nath</strong>}{part}</>)}</p>
                   <p class="venue">{paper.venue}{paper.distinction && <> · <span class="distinction">{paper.distinction}</span></>}</p>
                   <div class="paper-buttons">
                     <a class="button" target="_blank" rel="noopener noreferrer" href={paper.paperUrl} data-placeholder={paper.paperUrl === '#' ? '' : undefined} title={paper.paperUrl === '#' ? 'Paper link coming soon' : 'Read the paper'} aria-label={`Paper: ${paper.title}${paper.paperUrl === '#' ? ' (link coming soon)' : ''}`}><span class="button-label"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H6v18h12V7l-4-4Z M14 3v5h4 M9 12h6 M9 16h6" /></svg><span>Paper</span></span><span class="button-soon" aria-hidden="true">Coming Soon!</span></a>
-                    <a class="button" target="_blank" rel="noopener noreferrer" href={paper.websiteUrl ?? `/projects/${paper.slug}/`} aria-label={`Project website: ${paper.title}`}><span class="button-label"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z M3 12h18 M12 3c4 5 4 13 0 18 M12 3c-4 5-4 13 0 18" /></svg><span>Website</span></span><span class="button-soon" aria-hidden="true">Coming Soon!</span></a>
+                    <a class="button" target="_blank" rel="noopener noreferrer" href={paper.websiteUrl ?? `/projects/${paper.slug}/`} data-placeholder={paper.websiteUrl === '#' ? '' : undefined} title={paper.websiteUrl === '#' ? 'Website link coming soon' : 'Visit project website'} aria-label={`Project website: ${paper.title}${paper.websiteUrl === '#' ? ' (link coming soon)' : ''}`}><span class="button-label"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z M3 12h18 M12 3c4 5 4 13 0 18 M12 3c-4 5-4 13 0 18" /></svg><span>Website</span></span><span class="button-soon" aria-hidden="true">Coming Soon!</span></a>
                     <a class="button" target="_blank" rel="noopener noreferrer" href={paper.videoUrl} data-placeholder={paper.videoUrl === '#' ? '' : undefined} title={paper.videoUrl === '#' ? 'Video link coming soon' : 'Watch the video'} aria-label={`Video: ${paper.title}${paper.videoUrl === '#' ? ' (link coming soon)' : ''}`}><span class="button-label"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 5 11 7-11 7V5Z" /></svg><span>Video</span></span><span class="button-soon" aria-hidden="true">Coming Soon!</span></a>
                   </div>
                 </div>
@@ -251,6 +253,27 @@ const structuredData = {
       document.querySelectorAll<HTMLElement>('.paper').forEach((paper) => {
         const content = paper.querySelector<HTMLElement>('.paper-content')!;
         const figure = paper.querySelector<HTMLElement>('.figure')!;
+        const toggle = paper.querySelector<HTMLButtonElement>('.video-toggle');
+        const video = figure.querySelector('video');
+        const progress = figure.querySelector<HTMLProgressElement>('.portfolio-video-progress');
+        let progressFrame = 0;
+        const updateProgress = () => {
+          if (!video || !progress) return;
+          progress.value = Number.isFinite(video.duration) && video.duration > 0 ? video.currentTime / video.duration : 0;
+          if (video.videoWidth && video.videoHeight) {
+            progress.style.width = `${Math.min(video.clientWidth, video.clientHeight * video.videoWidth / video.videoHeight)}px`;
+          }
+        };
+        const trackProgress = () => {
+          cancelAnimationFrame(progressFrame);
+          updateProgress();
+          if (video && !video.paused && !video.ended && paper.classList.contains('is-expanded')) {
+            progressFrame = requestAnimationFrame(trackProgress);
+          }
+        };
+        video?.addEventListener('play', trackProgress);
+        ['timeupdate', 'loadedmetadata', 'seeking', 'ended', 'pause'].forEach((event) => video?.addEventListener(event, updateProgress));
+        if (video) new ResizeObserver(updateProgress).observe(video);
         let measuredWidth = 0;
 
         const measure = () => {
@@ -258,6 +281,8 @@ const structuredData = {
             motion.forEach((animation) => animation.cancel());
             motion.clear();
             paper.classList.remove('hover-ready', 'is-expanded');
+            toggle?.setAttribute('aria-expanded', 'false');
+            if (toggle) toggle.querySelector('.toggle-icon')!.textContent = '⛶';
             measuredWidth = 0;
             return;
           }
@@ -284,7 +309,7 @@ const structuredData = {
           const videoTop = Math.ceil(fullTextHeight) + 18;
           paper.style.setProperty('--compact-height', `${Math.ceil(Math.max(compactTextHeight, width * 0.36 / ratio + 3))}px`);
           paper.style.setProperty('--expanded-top', `${videoTop}px`);
-          paper.style.setProperty('--expanded-height', `${Math.ceil(videoTop + width / ratio + 3)}px`);
+          paper.style.setProperty('--expanded-height', `${Math.ceil(videoTop + width / ratio + 10)}px`);
           paper.classList.add('hover-ready');
         };
 
@@ -296,20 +321,34 @@ const structuredData = {
           const following = Array.from(document.querySelectorAll<HTMLElement>('.paper, footer'))
             .filter((element) => Boolean(paper.compareDocumentPosition(element) & Node.DOCUMENT_POSITION_FOLLOWING));
           const before = following.map((element) => element.getBoundingClientRect().top);
+          const toggleBefore = toggle?.getBoundingClientRect();
           const figureTransform = getComputedStyle(figure).transform;
           const contentLeft = content.getBoundingClientRect().left;
           const contentOpacity = getComputedStyle(content).opacity;
-          [figure, content, ...following].forEach((element) => {
+          [figure, content, ...(toggle ? [toggle] : []), ...following].forEach((element) => {
             motion.get(element)?.cancel();
             motion.delete(element);
           });
 
           // Commit the destination layout once. Only transforms and opacity animate.
           paper.classList.toggle('is-expanded', expanded);
+          trackProgress();
+          if (toggle) {
+            toggle.setAttribute('aria-expanded', String(expanded));
+            toggle.setAttribute('aria-label', `${expanded ? 'Compact' : 'Expand'} video: ${paper.querySelector('h4')?.textContent}`);
+            toggle.querySelector('.toggle-icon')!.textContent = expanded ? '−' : '⛶';
+          }
           const destinationTransform = getComputedStyle(figure).transform;
           const destinationLeft = content.getBoundingClientRect().left;
           const after = following.map((element) => element.getBoundingClientRect().top);
           animate(figure, [{ transform: figureTransform }, { transform: destinationTransform }]);
+          if (toggle && toggleBefore) {
+            const toggleAfter = toggle.getBoundingClientRect();
+            animate(toggle, [
+              { transform: `translate3d(${toggleBefore.left - toggleAfter.left}px, ${toggleBefore.top - toggleAfter.top}px, 0)`, opacity: 1 },
+              { transform: 'translate3d(0, 0, 0)', opacity: 1 },
+            ]);
+          }
           animate(content, [
             { transform: `translate3d(${contentLeft - destinationLeft}px, 0, 0)`, opacity: Math.min(Number(contentOpacity), 0.7) },
             { transform: 'translate3d(0, 0, 0)', opacity: 1 },
@@ -318,28 +357,11 @@ const structuredData = {
             const offset = before[index] - after[index];
             if (Math.abs(offset) > 0.5) animate(element, [
               { transform: `translate3d(0, ${offset}px, 0)` },
-              { transform: 'translate3d(0, 0, 0)' },
+              { transform: 'translate3d(0, 0, 0)', opacity: 1 },
             ]);
           });
         };
-        let collapseTimer: ReturnType<typeof setTimeout> | undefined;
-        const cancelCollapse = () => {
-          clearTimeout(collapseTimer);
-          collapseTimer = undefined;
-        };
-        figure.addEventListener('pointerenter', () => {
-          cancelCollapse();
-          setExpanded(true);
-        });
-        // The image moves during expansion; keep the whole card as the hover area.
-        paper.addEventListener('pointerenter', cancelCollapse);
-        paper.addEventListener('pointerleave', () => {
-          cancelCollapse();
-          collapseTimer = setTimeout(() => {
-            collapseTimer = undefined;
-            if (!paper.matches(':hover')) setExpanded(false);
-          }, 200);
-        });
+        toggle?.addEventListener('click', () => setExpanded(!paper.classList.contains('is-expanded')));
         desktopHover.addEventListener('change', measure);
         new ResizeObserver(measure).observe(paper);
         figure.querySelector('img')?.addEventListener('load', () => {
@@ -363,17 +385,18 @@ const structuredData = {
   :global(html) {
     color-scheme: dark;
     background: #0a0a0a;
-    --panel: #1c1c1d;
+    --panel: #171615;
     --ink: #dededc;
     --muted: #a4a3a2;
     --line: #353432;
     --orange: #d88864;
     --teal: #91bdd0;
+    --publication-blue: #96cadd;
     --green: #aed19c;
     scroll-padding-top: 88px;
   }
   :global(body) { margin: 0; font-family: 'Roboto Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace; font-size: 15px; line-height: 1.75; color: var(--ink); -webkit-font-smoothing: antialiased; }
-  :global(::selection) { background: #a95431; color: #fff; }
+  :global(::selection) { background: #e8e6e1; color: #171615; }
   :global(a) { color: var(--orange); font-weight: 700; text-decoration: none; }
   :global(a:hover) { color: #f1b89b; }
   :global(a:focus-visible) { outline: 2px solid var(--orange); outline-offset: 5px; border-radius: 2px; }
@@ -383,6 +406,7 @@ const structuredData = {
   .portrait { display: block; padding: 0; width: 100%; aspect-ratio: 1; overflow: hidden; background: var(--panel); border: 1px solid var(--line); border-radius: 6px; cursor: pointer; }
   .portrait.playing-gif img { transform: none; object-fit: contain; object-position: center; }
   .portrait img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 55%; transform: scale(1.85); transform-origin: 50% 55%; }
+  h1, .name-highlight { color: var(--publication-blue); }
   h1 { margin-bottom: 4px; font-size: 34px; font-weight: 700; letter-spacing: -.8px; line-height: 1.2; }
   .intro p { font-size: 13px; line-height: 1.75; color: var(--muted); }
   .email { color: inherit; font-weight: 400; }
@@ -402,7 +426,7 @@ const structuredData = {
   .panel { background: var(--panel); border: 1px solid var(--line); border-top: 3px solid var(--accent); border-radius: 6px; padding: 30px 40px 26px; margin-bottom: 24px; }
   .accent-orange { --accent: var(--orange); }
   .accent-green { --accent: var(--green); }
-  .accent-teal { --accent: var(--teal); }
+  .accent-teal { --accent: #a1c6d4; --publication-blue: #96cadd; }
   h2 { color: var(--accent); font-size: 16px; font-weight: 700; letter-spacing: 1.8px; text-transform: uppercase; line-height: 1.35; margin-bottom: 16px; }
   #about p + p { margin-top: 16px; }
   .education-entry h3 { font-size: 15px; line-height: 1.7; font-weight: 700; }
@@ -414,6 +438,17 @@ const structuredData = {
   .paper { display: grid; grid-template-columns: 36% minmax(0, 1fr); gap: 3%; margin-bottom: 26px; scroll-margin-top: 20px; }
   .paper:last-child { margin-bottom: 0; }
   .figure { padding-top: 3px; }
+  .portfolio-video-progress { display: none; position: absolute; bottom: -7px; left: 50%; transform: translateX(-50%); width: 100%; height: 2px; border: 0; padding: 0; appearance: none; background: rgb(201 197 189 / 15%); color: #c9c5bd; }
+  .portfolio-video-progress::-webkit-progress-bar { background: rgb(201 197 189 / 15%); }
+  .portfolio-video-progress::-webkit-progress-value { background: #c9c5bd; }
+  .portfolio-video-progress::-moz-progress-bar { background: #c9c5bd; }
+  .paper.is-expanded .video-frame { overflow: visible; }
+  .paper.is-expanded .portfolio-video-progress { display: block; }
+  .video-toggle { display: none; isolation: isolate; overflow: hidden; }
+  .video-toggle::before { content: ''; position: absolute; inset: 0; z-index: -1; background: radial-gradient(ellipse at center, transparent 55%, rgb(201 197 189 / 4%) 78%, rgb(201 197 189 / 18%) 100%); opacity: 0; transition: opacity .2s ease; }
+  .video-toggle:is(:hover, :focus-visible)::before { opacity: 1; }
+  .toggle-icon { font-size: 24px; line-height: 1; }
+
   .media-placeholder { aspect-ratio: 8 / 5; width: 100%; background: #222223; border: 1px solid var(--line); border-radius: 4px; }
   .figure img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 4px; }
   .video-frame { position: relative; isolation: isolate; width: 100%; aspect-ratio: 8 / 5; overflow: hidden; border: 1px solid var(--line); border-radius: 6px; background: #24282b; }
@@ -421,26 +456,38 @@ const structuredData = {
   .microsecond-highlight { color: #50d6ff; }
   .paper h4 { font-size: 15px; line-height: 1.7; font-weight: 700; margin-bottom: 2px; overflow-wrap: anywhere; }
   .authors { font-size: 13px; line-height: 1.7; color: var(--muted); margin-bottom: 2px; }
-  .authors strong { color: var(--ink); font-weight: 700; }
+  .authors strong { color: var(--publication-blue); font-weight: 700; }
   .venue { color: var(--teal); font-size: 13px; font-style: italic; line-height: 1.7; }
   .distinction { color: #ef8585; }
   .faccp-name { color: #f0a35e; }
-  .paper-buttons { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 7px; }
-  .button { position: relative; isolation: isolate; overflow: hidden; display: inline-grid; place-items: center; width: 112px; height: 42px; padding: 0; border: 1px solid #a6a5a2; border-radius: 24px; color: var(--ink); font-size: 12px; font-weight: 500; line-height: 1.4; transition: color .3s, border-color .3s; }
-  .button::before { content: ''; position: absolute; inset: 0; z-index: -1; background: var(--teal); transform: translateY(101%); transition: transform .3s cubic-bezier(.22, 1, .36, 1); }
-  .button-label, .button-soon { grid-area: 1 / 1; transition: opacity .2s, transform .3s; }
-  .button-label { display: flex; align-items: center; justify-content: center; gap: 8px; }
-  .button-label svg { flex: 0 0 16px; width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
-  .button-soon { opacity: 0; transform: translateY(8px); font-size: 10px; white-space: nowrap; }
-  .button:is(:hover, :focus-visible, .show-soon) { border-color: var(--teal); color: #151515; outline-color: var(--teal); }
-  .button:is(:hover, :focus-visible, .show-soon)::before { transform: translateY(0); }
+  .paper-buttons { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 9px; }
+  .button { position: relative; isolation: isolate; overflow: hidden; display: inline-grid; place-items: center; width: 112px; height: 44px; padding: 0; border: 1px solid #4b4946; border-radius: 12px; background: #242322; color: var(--ink); font-size: 12px; font-weight: 700; line-height: 1; text-decoration: none; box-shadow: inset 0 1px 0 rgb(255 255 255 / 5%), 0 3px 10px rgb(0 0 0 / 15%); transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease, color .2s ease; }
+  .button::before { content: ''; position: absolute; inset: 0; z-index: -1; background: radial-gradient(ellipse at center, transparent 55%, rgb(201 197 189 / 4%) 78%, rgb(201 197 189 / 18%) 100%); opacity: 0; transition: opacity .2s ease; }
+  .button-label, .button-soon { grid-area: 1 / 1; transition: opacity .2s, transform .2s; }
+  .button-label { display: flex; align-items: center; justify-content: center; gap: 9px; }
+  .button-label > span { position: relative; top: 1px; }
+  .button-label svg { flex: 0 0 16px; width: 16px; height: 16px; fill: none; stroke: #c9c5bd; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; transition: transform .2s ease; }
+  .button-soon { opacity: 0; transform: translateY(8px); color: #c9c5bd; font-size: 10px; white-space: nowrap; }
+  .button:is(:focus-visible, .show-soon) { border-color: #c9c5bd; color: #fff; outline-color: #c9c5bd; }
+  .button:is(:focus-visible, .show-soon)::before { opacity: 1; }
+  @media (hover: hover) {
+    .button:hover { transform: translateY(-3px); border-color: #c9c5bd; color: #fff; box-shadow: inset 0 1px 0 rgb(255 255 255 / 8%); }
+    .button:hover::before { opacity: 1; }
+    .button:hover svg { transform: scale(1.08); }
+  }
+  .button:active { transform: translateY(0) scale(.97); border-color: #c9c5bd; }
   .button[data-placeholder]:is(:hover, :focus-visible, .show-soon) .button-label { opacity: 0; transform: translateY(-8px); }
   .button[data-placeholder]:is(:hover, :focus-visible, .show-soon) .button-soon { opacity: 1; transform: translateY(0); }
-  @media (prefers-reduced-motion: reduce) { .button, .button::before, .button-label, .button-soon { transition: none; } }
-  footer { border-top: 1px solid var(--line); padding: 15px 0 40px; text-align: center; color: var(--muted); font-size: 12px; }
+  @media (prefers-reduced-motion: reduce) { .button, .button::before, .button-label, .button-soon, .button-label svg { transition: none; } .button:hover, .button:active, .button:hover svg { transform: none; } }
+  footer { border-top: 1px solid var(--line); padding: 15px 0 40px; text-align: center; color: var(--publication-blue); font-size: 12px; }
   .skip-link { position: absolute; top: -100px; left: 20px; padding: 8px 14px; background: var(--panel); z-index: 10; }
   .skip-link:focus { top: 10px; }
   @media (min-width: 750px) and (hover: hover) and (pointer: fine) {
+    .paper.hover-ready .video-toggle { display: inline-flex; align-items: center; gap: 7px; position: absolute; z-index: 3; top: 12px; left: calc(36% - 48px); width: 34px; height: 34px; justify-content: center; padding: 0; border: 1px solid #625e57; border-radius: 8px; background: rgb(23 22 21 / 94%); color: #e8e6e1; font-family: inherit; font-size: 12px; line-height: 1.2; cursor: pointer; opacity: 0; pointer-events: none; transition: opacity .15s ease, border-color .2s ease, color .2s ease; }
+    .paper.hover-ready:has(.figure:hover) .video-toggle, .paper.hover-ready .video-toggle:hover, .paper.hover-ready .video-toggle:focus-visible, .paper.hover-ready.is-expanded .video-toggle { opacity: 1; pointer-events: auto; }
+    .paper.hover-ready.is-expanded .video-toggle { left: auto; right: 12px; top: calc(var(--expanded-top) + 12px); }
+    .video-toggle:hover { border-color: #c9c5bd; color: #fff; }
+    .video-toggle:focus-visible { outline: 2px solid #e8e6e1; outline-offset: 3px; }
     .paper.hover-ready {
       display: block;
       position: relative;
