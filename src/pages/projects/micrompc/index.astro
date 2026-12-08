@@ -77,8 +77,8 @@ const subtitle = 'Microsecond-Scale Nonlinear and World Model Control from Edge 
           <div id="method-slides">
             {methodSteps.map((step, index) => (
               <figure class="method-card" hidden={index !== 0} role="group" aria-roledescription="slide" aria-label={`${index + 1} of ${methodSteps.length}: ${step.title}`}>
-                <div class="video-player"><video muted playsinline preload="none" aria-label={step.title}>
-                  <source data-src={step.url} type="video/mp4" />
+                <div class="video-player"><video muted playsinline preload="auto" aria-label={step.title}>
+                  <source src={step.url} type="video/mp4" />
                 </video><progress class="video-progress" max="1" value="0" aria-label="Video playback progress"></progress></div>
                 <figcaption class="method-explanation">
                   <h3><span class="method-number">{index + 1} / {methodSteps.length}</span><span>{step.title}</span></h3>
@@ -103,11 +103,11 @@ const subtitle = 'Microsecond-Scale Nonlinear and World Model Control from Edge 
           <p class="result-summary"><span class="result-number">2 / 5</span><span>Fast, Scalable Multi-Agent Planning</span></p>
           <div class="result-video-pair">
             <figure>
-              <div class="video-player"><video muted playsinline loop preload="none" aria-label="7 physical differential drive robots"><source data-src={robotariumUrl} type="video/mp4" /></video><progress class="video-progress" max="1" value="0" aria-label="Video playback progress"></progress></div>
+              <div class="video-player"><video muted playsinline loop preload="auto" aria-label="7 physical differential drive robots"><source src={robotariumUrl} type="video/mp4" /></video><progress class="video-progress" max="1" value="0" aria-label="Video playback progress"></progress></div>
               <figcaption><span class="experiment-letter">A.</span> 7 physical differential drive robots</figcaption>
             </figure>
             <figure>
-              <div class="video-player"><video muted playsinline loop preload="none" aria-label="Collision free planning with 150 Quadcopters"><source data-src={swarmUrl} type="video/mp4" /></video><progress class="video-progress" max="1" value="0" aria-label="Video playback progress"></progress></div>
+              <div class="video-player"><video muted playsinline loop preload="auto" aria-label="Collision free planning with 150 Quadcopters"><source src={swarmUrl} type="video/mp4" /></video><progress class="video-progress" max="1" value="0" aria-label="Video playback progress"></progress></div>
               <figcaption><span class="experiment-letter">B.</span> Collision free planning with 150 Quadcopters</figcaption>
             </figure>
           </div>
@@ -115,18 +115,18 @@ const subtitle = 'Microsecond-Scale Nonlinear and World Model Control from Edge 
         </div>
         <div class="crazyflie-result">
           <p class="result-summary"><span class="result-number">3 / 5</span><span>Long Horizon (H=75) planning onboard the crazyflie MCU in 24.57 ms</span></p>
-          <div class="video-player"><video muted playsinline loop preload="none" aria-label="Long horizon onboard planning on the Crazyflie microcontroller"><source data-src={crazyflieUrl} type="video/mp4" /></video><progress class="video-progress" max="1" value="0" aria-label="Video playback progress"></progress></div>
+          <div class="video-player"><video muted playsinline loop preload="auto" aria-label="Long horizon onboard planning on the Crazyflie microcontroller"><source src={crazyflieUrl} type="video/mp4" /></video><progress class="video-progress" max="1" value="0" aria-label="Video playback progress"></progress></div>
           <p class="result-description"><strong>A 75-step lookahead, running on the aircraft’s own microcontroller.</strong> A 128-dimensional learned model plans 1.875 seconds ahead on the Crazyflie’s Cortex–M4F, averaging 24.57 ms per solve during flight with just 8.7 kB of runtime workspace. This onboard deployment solves an unconstrained planning problem; the complete experimental loop runs at about 15 Hz, including communication and state acquisition.</p>
         </div>
         <div class="multi-agent-result">
           <p class="result-summary"><span class="result-number">4 / 5</span><span>Whole-Body Quadruped Planning</span></p>
           <div class="result-video-pair">
             <figure>
-              <div class="video-player"><video class="quadruped-nominal" muted playsinline loop preload="none" aria-label="4096D Koopman planning in 4.47 ms"><source data-src={quadrupedNomUrl} type="video/mp4" /></video><progress class="video-progress" max="1" value="0" aria-label="Video playback progress"></progress></div>
+              <div class="video-player"><video class="quadruped-nominal" muted playsinline loop preload="auto" aria-label="4096D Koopman planning in 4.47 ms"><source src={quadrupedNomUrl} type="video/mp4" /></video><progress class="video-progress" max="1" value="0" aria-label="Video playback progress"></progress></div>
               <figcaption><span class="experiment-letter">A.</span> 4096D Koopman planning in 4.47 ms</figcaption>
             </figure>
             <figure>
-              <div class="video-player"><video class="quadruped-obstacle" muted playsinline loop preload="none" aria-label="Whole-body obstacle filtering in 28.18 ms"><source data-src={quadrupedObsUrl} type="video/mp4" /></video><progress class="video-progress" max="1" value="0" aria-label="Video playback progress"></progress></div>
+              <div class="video-player"><video class="quadruped-obstacle" muted playsinline loop preload="auto" aria-label="Whole-body obstacle filtering in 28.18 ms"><source src={quadrupedObsUrl} type="video/mp4" /></video><progress class="video-progress" max="1" value="0" aria-label="Video playback progress"></progress></div>
               <figcaption><span class="experiment-letter">B.</span> Whole-body obstacle filtering in 28.18 ms</figcaption>
             </figure>
           </div>
@@ -136,11 +136,11 @@ const subtitle = 'Microsecond-Scale Nonlinear and World Model Control from Edge 
           <p class="result-summary"><span class="result-number">5 / 5</span><span>2048D Linear World Models</span></p>
           <div class="result-video-pair">
             <figure>
-              <div class="video-player"><video class="world-model-video" muted playsinline loop preload="none" aria-label="Hardware cube manipulation"><source data-src={cubeUrl} type="video/mp4" /></video><progress class="video-progress" max="1" value="0" aria-label="Video playback progress"></progress></div>
+              <div class="video-player"><video class="world-model-video" muted playsinline loop preload="auto" aria-label="Hardware cube manipulation"><source src={cubeUrl} type="video/mp4" /></video><progress class="video-progress" max="1" value="0" aria-label="Video playback progress"></progress></div>
               <figcaption><span class="experiment-letter">A.</span> Hardware cube manipulation</figcaption>
             </figure>
             <figure>
-              <div class="video-player"><video class="world-model-video" muted playsinline loop preload="none" aria-label="Bimanual rope manipulation in 0.725 ms"><source data-src={ropeUrl} type="video/mp4" /></video><progress class="video-progress" max="1" value="0" aria-label="Video playback progress"></progress></div>
+              <div class="video-player"><video class="world-model-video" muted playsinline loop preload="auto" aria-label="Bimanual rope manipulation in 0.725 ms"><source src={ropeUrl} type="video/mp4" /></video><progress class="video-progress" max="1" value="0" aria-label="Video playback progress"></progress></div>
               <figcaption><span class="experiment-letter">B.</span> Bimanual rope manipulation in 0.725 ms</figcaption>
             </figure>
           </div>
@@ -229,20 +229,6 @@ const subtitle = 'Microsecond-Scale Nonlinear and World Model Control from Edge 
           video.pause();
         });
       });
-      // Attach sources only when needed; hidden and distant videos make no requests.
-      const loadVideo = (video: HTMLVideoElement) => {
-        const source = video.querySelector<HTMLSourceElement>('source[data-src]');
-        if (!source) return;
-        source.src = source.dataset.src!;
-        delete source.dataset.src;
-        video.preload = 'auto';
-        video.load();
-      };
-      const prepareMethod = () => {
-        loadVideo(cards[active].querySelector('video')!);
-        const upcoming = cards[active + 1]?.querySelector('video');
-        if (upcoming) loadVideo(upcoming);
-      };
       const updatePlayback = () => cards.forEach((card, index) => {
         const video = card.querySelector('video')!;
         if (index === active && visible && !finished.has(video) && !video.ended) video.play().catch(() => {});
@@ -251,7 +237,6 @@ const subtitle = 'Microsecond-Scale Nonlinear and World Model Control from Edge 
       const showStep = (index: number) => {
         if (index < 0 || index >= cards.length) return;
         active = index;
-        prepareMethod();
         cards.forEach((card, i) => {
           card.hidden = i !== active;
           if (i === active) {
@@ -272,18 +257,7 @@ const subtitle = 'Microsecond-Scale Nonlinear and World Model Control from Edge 
           showStep(active + (event.key === 'ArrowLeft' ? -1 : 1));
         }
       });
-      const preloadObserver = new IntersectionObserver((entries, observer) => {
-        entries.forEach((entry) => {
-          if (!entry.isIntersecting) return;
-          if (entry.target === carousel) prepareMethod();
-          else loadVideo(entry.target as HTMLVideoElement);
-          observer.unobserve(entry.target);
-        });
-      }, { rootMargin: '600px 0px' });
-      preloadObserver.observe(carousel);
-      document.querySelectorAll<HTMLVideoElement>('.results video').forEach((video) => preloadObserver.observe(video));
       new IntersectionObserver(([entry]) => {
-        if (entry.isIntersecting) prepareMethod();
         visible = entry.isIntersecting;
         updatePlayback();
       }, { threshold: 0.25 }).observe(carousel);
@@ -291,7 +265,6 @@ const subtitle = 'Microsecond-Scale Nonlinear and World Model Control from Edge 
         entries.forEach((entry) => {
           const video = entry.target as HTMLVideoElement;
           if (entry.isIntersecting) {
-            loadVideo(video);
             video.play().catch(() => {});
           }
           else video.pause();

@@ -1,0 +1,132 @@
+---
+import MyStuffLayout from '../../../layouts/MyStuffLayout.astro';
+---
+
+<MyStuffLayout title="Devesh – Deepak">
+  <main class="deck" aria-label="Devesh – Deepak presentation" tabindex="0">
+    <section class="slide title-slide" aria-labelledby="title">
+      <div class="title-content">
+        <h1 id="title">Devesh <span>–</span> Deepak</h1>
+        <p class="date">December 6, 2026</p>
+      </div>
+    </section>
+
+    <section class="slide about-slide" aria-labelledby="slide-about-title">
+      <p class="slide-heading" id="slide-about-title">About me</p>
+      <div class="about-content">
+        <div class="identity">
+          <img src="/images/me.jpeg" alt="Devesh Nath" width="1200" height="1600" />
+          <div>
+            <h2 id="about-title">Devesh Nath<span>.</span></h2>
+            <p class="role">Robotics PhD · Georgia Tech</p>
+            <p class="affiliation">Trustworthy Robotics Lab<br />Advisor: Glen Chou</p>
+            <p class="background">BSE, Electrical Engineering<br />Arizona State University · 4.00 GPA</p>
+          </div>
+        </div>
+        <div class="pitch">
+          <p class="eyebrow">My research</p>
+          <p class="statement">I learn representations that make planning with complex robot models efficient—and pair them with meaningful safety guarantees.</p>
+          <div class="strengths">
+            <article><span class="number">01</span><div><h4>Scalable Uncertainty Quantification</h4><ul><li>Large Scale Conformal Behavioral Modelling</li><li>Provably Safe Multimodal Autonomous Driving</li><li>Novel Theoretical Result</li></ul></div></article>
+            <article><span class="number">02</span><div><h4>μs Scale Control</h4><ul><li>≤ 1 ms World Model MPC</li><li>≤ 100 μs Nonlinear Control</li><li>Edge to Large Scale GPU Planning</li></ul></div></article>
+            <article><span class="number">03</span><div><h4>Conformally Safe World Models</h4><ul><li>Robust Control in the Latent Space</li><li>GPU Accelerated Control</li><li>Conformal Safety Guarantees</li></ul></div></article>
+            <article><span class="number">04</span><div><h4>Generative Planner Verification</h4><ul><li>Certified Safety via Closed-Loop Reachability</li><li>Diffusion, Flow-Matching, and Vision-Language Planners</li><li>Safety Refinement Without Retraining</li></ul></div></article>
+          </div>
+        </div>
+        <div class="proof">
+          <div><strong>Best Paper Finalist</strong><span>L4DC 2026</span></div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <nav class="controls" aria-label="Slide navigation">
+    <button type="button" data-direction="-1" aria-label="Previous slide" disabled>↑</button>
+    <button type="button" data-direction="1" aria-label="Next slide">↓</button>
+  </nav>
+  <span class="sr-only" aria-live="polite" id="slide-status">Slide 1 of 2</span>
+</MyStuffLayout>
+
+<script>
+  const deck = document.querySelector<HTMLElement>('.deck')!;
+  const slides = Array.from(deck.querySelectorAll<HTMLElement>('.slide'));
+  const buttons = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-direction]'));
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let current = 0;
+  function update(index: number) {
+    current = index;
+    buttons.forEach(button => {
+      button.disabled = Number(button.dataset.direction) < 0 ? current === 0 : current === slides.length - 1;
+    });
+    document.querySelector('#slide-status')!.textContent = `Slide ${current + 1} of ${slides.length}`;
+  }
+  function go(index: number) {
+    const next = Math.max(0, Math.min(slides.length - 1, index));
+    update(next);
+    deck.scrollTo({ top: slides[next].offsetTop, behavior: reducedMotion.matches ? 'instant' : 'smooth' });
+  }
+  buttons.forEach(button => button.addEventListener('click', () => go(current + Number(button.dataset.direction))));
+  document.addEventListener('keydown', event => {
+    if (event.altKey || event.ctrlKey || event.metaKey || event.target instanceof HTMLAnchorElement || event.target instanceof HTMLButtonElement) return;
+    if (['ArrowDown', 'ArrowRight', 'PageDown', ' ', 'ArrowUp', 'ArrowLeft', 'PageUp', 'Home', 'End'].includes(event.key)) {
+      event.preventDefault();
+      if (event.key === 'Home') go(0);
+      else if (event.key === 'End') go(slides.length - 1);
+      else go(current + (['ArrowUp', 'ArrowLeft', 'PageUp'].includes(event.key) || (event.key === ' ' && event.shiftKey) ? -1 : 1));
+    }
+  });
+  const observer = new IntersectionObserver(entries => {
+    for (const entry of entries) if (entry.isIntersecting) update(slides.indexOf(entry.target as HTMLElement));
+  }, { root: deck, threshold: 0.6 });
+  slides.forEach(slide => observer.observe(slide));
+</script>
+
+<style>
+  :global(body) { overflow: hidden; }
+  .deck { height: 100svh; overflow-y: auto; scroll-snap-type: y mandatory; scroll-behavior: smooth; scrollbar-width: none; position: relative; outline: none; }
+  .deck::-webkit-scrollbar { display: none; }
+  .slide { min-height: 100svh; scroll-snap-align: start; scroll-snap-stop: always; padding: 30px clamp(26px, 5.5vw, 100px) 64px; display: flex; flex-direction: column; background: #101112; }
+  .title-slide { padding-bottom: 30px; }
+  .slide-heading { margin: 0; font-size: 28px; font-weight: 400; letter-spacing: -.025em; }
+  .title-content { margin: auto; padding: 80px 0; text-align: center; }
+  .eyebrow { text-transform: uppercase; letter-spacing: .2em; font-size: 13px; color: #b9cba8; margin: 0 0 22px; }
+  h1 { font-size: clamp(48px, 8vw, 140px); letter-spacing: -.055em; line-height: 1.12; margin: 0; font-weight: 400; }
+  h1 span { color: #b9cba8; }
+  .date { color: #a6aaa6; font-size: clamp(18px, 1.8vw, 27px); margin-top: 28px; }
+  .about-content { width: 100%; max-width: 1450px; margin: auto; display: grid; grid-template-columns: minmax(260px, .85fr) minmax(0, 2.2fr); column-gap: clamp(28px, 3vw, 48px); row-gap: 28px; padding: 30px 0 15px; }
+  .identity img { width: clamp(100px, 12vw, 190px); height: auto; aspect-ratio: 1; object-fit: cover; object-position: 50% 35%; border-radius: 12px; display: block; margin-bottom: 20px; }
+  h2 { font-size: clamp(28px, 3vw, 48px); letter-spacing: -.045em; line-height: 1.15; margin: 0 0 12px; }
+  h2 span { color: #b9cba8; }
+  .role { font-size: clamp(15px, 1.4vw, 21px); margin: 0 0 10px; }
+  .affiliation, .background { color: #999f9b; font-size: clamp(15px, 1.35vw, 21px); line-height: 1.65; margin: 0; }
+  .background { border-top: 1px solid #2b2d2c; padding-top: 16px; margin-top: 18px; }
+  .pitch .eyebrow { margin-bottom: 12px; }
+  .statement { max-width: 610px; font-size: clamp(15px, 1.4vw, 21px); line-height: 1.6; color: #a8ada9; margin: 0 0 22px; }
+  .strengths { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 24px; }
+  article { display: flex; align-items: baseline; gap: 12px; border-top: 1px solid #2b2d2c; padding-top: 14px; }
+  .number { color: #b9cba8; font-size: 12px; font-family: monospace; }
+  h4 { margin: 0 0 3px; font-size: clamp(15px, 1.35vw, 21px); font-weight: 700; }
+  article ul { color: #999f9b; margin: 10px 0 0; padding-left: 16px; font-size: clamp(15px, 1.35vw, 21px); line-height: 1.5; }
+  article li + li { margin-top: 8px; }
+  article li::marker { color: #b9cba8; }
+  .proof { grid-column: 1 / -1; text-align: center; border-top: 1px solid #353a34; padding-top: 20px; }
+  .proof strong { display: block; font-size: clamp(19px, 1.9vw, 30px); font-weight: 400; letter-spacing: -.025em; }
+  .proof span { display: block; margin-top: 3px; font-size: clamp(12px, 1vw, 15px); color: #999f9b; }
+  .controls { position: fixed; left: 50%; transform: translateX(-50%); bottom: 16px; display: flex; gap: 6px; }
+  .controls button { width: 32px; height: 32px; border: 1px solid #393d39; border-radius: 50%; background: #171a17; color: #dededc; cursor: pointer; font-size: 18px; }
+  .controls button:hover:not(:disabled) { border-color: #b9cba8; }
+  .controls button:disabled { opacity: .25; cursor: default; }
+  .controls button:focus-visible { outline: 2px solid #b9cba8; outline-offset: 3px; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  @media (max-width: 850px) {
+    .slide { padding: 22px 22px 64px; }
+    .title-slide { padding-bottom: 22px; }
+    .about-content { grid-template-columns: 1fr; gap: 24px; }
+    .identity { display: flex; gap: 20px; align-items: center; }
+    .identity img { width: 100px; margin: 0; }
+    h2 { font-size: 30px; }
+    .background { display: none; }
+    .strengths { grid-template-columns: 1fr; gap: 16px; }
+    .proof strong { font-size: 18px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .deck { scroll-behavior: auto; } }
+</style>

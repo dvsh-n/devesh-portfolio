@@ -1,0 +1,46 @@
+---
+import MyStuffLayout from '../../layouts/MyStuffLayout.astro';
+---
+
+<MyStuffLayout>
+  <main>
+    <header>
+      <a class="back" href="/">← Devesh Nath</a>
+      <span class="label">Personal space</span>
+    </header>
+
+    <section aria-labelledby="page-title">
+      <p class="eyebrow">/mystuff</p>
+      <h1 id="page-title">My stuff<span>.</span></h1>
+      <p class="intro">A little room for presentations, ideas, and things in progress.</p>
+
+      <a class="empty" href="/mystuff/devesh-deepak/">
+        <span class="marker">01 / Presentation</span>
+        <h2>Devesh – Deepak <span aria-hidden="true">↗</span></h2>
+        <p>December 6, 2026 · Toyota Research Institute · 2 slides</p>
+      </a>
+    </section>
+
+    <footer>Devesh Nath <span>Ideas start here.</span></footer>
+  </main>
+</MyStuffLayout>
+
+<style>
+  main { width: min(880px, 100%); margin: 0 auto; padding: 36px 24px; min-height: 100svh; display: flex; flex-direction: column; }
+  header, footer { display: flex; justify-content: space-between; align-items: center; gap: 20px; }
+  .back { text-decoration: none; font-size: 14px; color: #a4a3a2; }
+  .back:hover { color: #dededc; }
+  .label, .eyebrow, .marker { font-family: monospace; }
+  .label { color: #a4a3a2; font-size: 12px; }
+  section { padding: clamp(64px, 12vh, 120px) 0 72px; }
+  .eyebrow { color: #d88864; font-size: 13px; margin: 0 0 12px; }
+  h1 { font-size: clamp(42px, 8vw, 68px); letter-spacing: -0.045em; line-height: 1.1; margin: 0; }
+  h1 span { color: #d88864; }
+  .intro { color: #a4a3a2; max-width: 440px; font-size: 18px; margin: 22px 0 40px; }
+  .empty { display: block; text-decoration: none; background: #171615; border: 1px solid #353432; border-radius: 12px; padding: clamp(28px, 6vw, 48px); transition: border-color .2s; }
+  .empty:hover { border-color: #d88864; }
+  .marker { color: #d88864; font-size: 13px; }
+  h2 { font-size: 20px; margin: 20px 0 8px; }
+  .empty p { margin: 0; color: #a4a3a2; }
+  footer { margin-top: auto; border-top: 1px solid #353432; padding-top: 20px; color: #a4a3a2; font-size: 12px; flex-wrap: wrap; }
+</style>
